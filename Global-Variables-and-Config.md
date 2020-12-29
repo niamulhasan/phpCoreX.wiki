@@ -1,6 +1,7 @@
-#Global variables and configuration is done in `corex/autoload.php` file
+# Global variables and configuration is done in 
+`corex/autoload.php` file
 
-###The config and global varibles array looks like this:
+### The config and global varibles array looks like this:
 `corex/autoload.php`
 
 ```php
@@ -33,7 +34,7 @@ $GLOBALS['config'] = array(
 
 in this array you can add your custom items as well
 
-##Accessing global variables
+## Accessing global variables
 
 ```php
 Config::get('mysql/host')
