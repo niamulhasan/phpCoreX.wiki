@@ -1,4 +1,4 @@
-# Global variables and configuration is done in 
+### Global variables and configuration is done in 
 `corex/autoload.php` file
 
 ### The config and global varibles array looks like this:
