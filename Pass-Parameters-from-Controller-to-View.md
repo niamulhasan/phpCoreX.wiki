@@ -2,7 +2,7 @@ Welcome to the phpCoreX wiki!
 
 # How to Pass Parameters from Controller to View:
 
-## in `routes/web_route.php`
+### in `routes/web_route.php`
 
 ```php
 Route::set('user-list', function () {
@@ -11,7 +11,7 @@ Route::set('user-list', function () {
 ```
 
 
-## in Controller corex/Controllers/UserController.php
+### in Controller corex/Controllers/UserController.php
   ```php
 public static function userList()
     {
@@ -21,7 +21,7 @@ public static function userList()
     }
 ```
 
-## In the View `corex/View/UserListView.php`
+### In the View `corex/View/UserListView.php`
 ```php
 <?php print_r(self::$params);  ?>
 ```
