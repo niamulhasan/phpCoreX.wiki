@@ -85,3 +85,10 @@ It takes int as value. ie: 12
    'max' => int,
 ```
 
+### `matches`
+`matches` checks if the the HTML input value matches with another input form's value. It's useful for checking the "Confirm Password" field.
+It takes String as value, which is the name of an HTML input field.
+```php
+   'matches' => 'password',
+```
+
