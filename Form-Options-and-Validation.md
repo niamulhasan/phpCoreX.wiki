@@ -1,4 +1,4 @@
-## Checking if the form is submited, it also works in the Controller. And remember you can directly submit post data to a method in a controller
+#### Checking if the form is submited, it also works in the Controller. And remember you can directly submit post data to a method in a controller
 
 ```php 
 if (Form::exists()) {
