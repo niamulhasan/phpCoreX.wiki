@@ -6,6 +6,30 @@ if (Form::exists()) {
 }
 ```
 
+## Chicking if the validation is passed
+The `$validation->passed()` methods returns a boolean value. If the validation is passed it returns `true`
+**Usage**
+```php
+   if ($validation->passed()) {
+    //Do somthing when the validation is passed
+   } else {
+    // Show the what didn't match the validation requirement
+   }
+```
+
+## Showing errors
+`$validation->errors()` returns an array which contain's the info for showing the users what made the validation failed.
+**Usage:**
+We can run a foreach loop for looping through the errors and print them.
+```php
+               foreach ($validation->errors() as $error) {
+                    $response['message'] = $error;
+                    $x = $x + 1;
+                }
+```
+**Tip:** print the error in the else block if the `$validation->passed()` check
+
+
 ## Form Validation Example
 
 ```php
