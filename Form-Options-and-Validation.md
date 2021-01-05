@@ -92,3 +92,12 @@ It takes String as value, which is the name of an HTML input field.
    'matches' => 'password',
 ```
 
+### `unique`
+`unique` is used to check the input value if it's an non existing value in a database table.
+It takes a String which is the name of the **database table**
+Please note that the parent array's key ie `field name` ie the **html form's input name** must be same as the column name of the database table.
+```php
+   'unique' => 'users'
+``` 
+
+Happy Security. And don't forget to use the `token` to prevent unauthorized request
