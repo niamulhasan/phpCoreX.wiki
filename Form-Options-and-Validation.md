@@ -1,0 +1,87 @@
+## Checking if the form is submited, it also works in the Controller. And remember you can directly submit post data to a method in a controller
+
+```php 
+if (Form::exists()) {
+//Do something if the form is submitted
+}
+```
+
+## Form Validation Example
+
+```php
+            $form = new Validate();
+            $validation = $form->check($_POST, array(
+                'username' => array(
+                    'required' => true,
+                    'min' => 2,
+                    'max' => 200,
+                    'unique' => 'users' //here 'users' is  the  table name. and field name is same to the HTML form's field
+                ),
+                'password' => array(
+                    'required' => true,
+                    'min' => 6
+                ),
+                'password_again' => array(
+                    'required' => true,
+                    'matches' => 'password'
+                )
+            ));
+```
+## How to use
+For using the form validation you have to an object
+```php
+$form = new Validate();
+```
+`Validate()` is a class from the coreX framework
+
+Then to be able to apply checking on any GET or POST request `check(method, array())`
+Let's put it in a variable so we can check the report of validation
+```php
+validation = $form->check($_POST, array());
+```
+
+Here, the second parameter array() takes an `associative array` which contains elements with the `key` named same as the `input field` of the HTML form. And every elements contains anoter array which contains ruling of validation.
+
+```php
+validation = $form->check($_POST, array(
+                'username' => array(),
+                'password' => array(),
+                'password_again' => array(),
+                'name' => array()
+            ));
+```
+
+and the ruling array looks like 
+```php
+    array(
+      'required' => true,
+      'min' => 2,
+      'max' => 200,
+      'unique' => 'users'
+    ),
+```
+
+## Validation Rules
+This is an associative array as well :D
+Here's the elements of array which are used to validate
+(Example are shown above, here's the possible values are listed)
+#### `reuired`
+The `required` keyed element is used to set the rule if the input field is reqiured. It accepts boolean value, by default it's false. ie: If you don't set `'required' =>` it is `'required' => false` by default. 
+```php
+   'required' => true/false,
+```
+
+### `min`
+`min` checks if the minimum numbers of cherecter is filled.
+It takes int as value. ie: 5
+```php
+   'min' => int,
+```
+
+### `max`
+`max` checks if it exceed the maximum numbers of cherecters.
+It takes int as value. ie: 12
+```php
+   'max' => int,
+```
+
